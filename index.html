@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vermilion Athletics — Personal Training Studio · Lafayette, LA</title>
+<meta name="description" content="Coach-led personal training in Lafayette. Programming, accountability, and real coaching for everyone from first-timers to competitors. We don't sell memberships — we build results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   VERMILION — design tokens
+   ============================================================ */
+:root{
+  --ink:#0b0b0c;
+  --ink-2:#121214;
+  --ink-3:#1a1a1d;
+  --paper:#f2f0ea;
+  --paper-2:#e9e6de;
+  --accent:#ff4d00;
+  --accent-hot:#ff6a26;
+  --mist:rgba(242,240,234,.62);
+  --mist-2:rgba(242,240,234,.38);
+  --line-d:rgba(242,240,234,.12);
+  --line-l:rgba(11,11,12,.14);
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Archivo',sans-serif;
+  --angle:3.2deg;
+  --cut:5vw;
+  --shadow-hard:10px 10px 0 rgba(11,11,12,1);
+  --shadow-hard-sm:6px 6px 0 rgba(11,11,12,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--ink);
+  color:var(--paper);
+  font-size:16px;
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent);color:var(--ink)}
+
+/* grain overlay */
+body::after{
+  content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   type
+   ============================================================ */
+.display{
+  font-variation-settings:'wdth' 118;
+  font-weight:850;
+  text-transform:uppercase;
+  letter-spacing:-.015em;
+  line-height:.92;
+}
+.mono{
+  font-family:var(--mono);
+  font-size:.72rem;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:.18em;
+}
+.outline{
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--paper);
+}
+.outline-ink{
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--ink);
+}
+.accent{color:var(--accent)}
+
+/* ============================================================
+   shared section scaffolding
+   ============================================================ */
+.section{position:relative;padding:9rem 0}
+.wrap{width:min(1240px,92vw);margin:0 auto;position:relative}
+
+.section--light{
+  background:var(--paper);
+  color:var(--ink);
+}
+/* angled tops/bottoms */
+.cut-top{clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}
+.cut-top-r{clip-path:polygon(0 0,100% var(--cut),100% 100%,0 100%)}
+.cut-both{clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%)}
+.pull-up{margin-top:calc(var(--cut) * -1)}
+
+.kicker{
+  display:inline-flex;align-items:center;gap:.75rem;
+  margin-bottom:1.6rem;
+}
+.kicker::before{
+  content:"";width:34px;height:2px;background:var(--accent);
+  transform:skewX(-30deg);
+}
+.kicker .mono{color:var(--accent)}
+
+.section-h{
+  font-size:clamp(2.6rem,6vw,4.8rem);
+  margin-bottom:1.2rem;
+}
+.section-sub{
+  max-width:46ch;color:var(--mist);
+  font-size:1.05rem;
+}
+.section--light .section-sub{color:rgba(11,11,12,.68)}
+
+/* ghost numeral behind section headers */
+.ghost{
+  position:absolute;top:-4rem;right:-2vw;z-index:0;
+  font-variation-settings:'wdth' 125;font-weight:900;
+  font-size:clamp(10rem,24vw,20rem);line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(11,11,12,.10);
+  pointer-events:none;user-select:none;
+}
+.section:not(.section--light) .ghost{-webkit-text-stroke:1px rgba(242,240,234,.07)}
+
+/* ============================================================
+   buttons
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-family:var(--mono);font-size:.78rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.14em;text-decoration:none;
+  padding:1.05rem 1.7rem;border:none;cursor:pointer;
+  position:relative;transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out);
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+}
+.btn--solid{background:var(--accent);color:var(--ink)}
+.btn--solid:hover{background:var(--accent-hot);transform:translate(-2px,-2px)}
+.btn--ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line-d)}
+.btn--ghost:hover{box-shadow:inset 0 0 0 1.5px var(--paper);transform:translate(-2px,-2px)}
+.btn--ink{background:var(--ink);color:var(--paper)}
+.btn--ink:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-hard-sm)}
+.btn .arr{font-family:var(--sans);font-weight:700;transition:transform .25s var(--ease-out)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* ============================================================
+   nav
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  transition:background .35s,box-shadow .35s,backdrop-filter .35s;
+}
+.nav.is-scrolled{
+  background:rgba(11,11,12,.82);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line-d);
+}
+.nav-inner{
+  width:min(1320px,94vw);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 0;
+}
+.logo{
+  display:flex;align-items:baseline;gap:.6rem;text-decoration:none;color:var(--paper);
+}
+.logo-mark{
+  font-variation-settings:'wdth' 125;font-weight:900;font-size:1.45rem;
+  letter-spacing:-.02em;text-transform:uppercase;
+}
+.logo-mark i{font-style:normal;color:var(--accent)}
+.logo-tag{font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;color:var(--mist-2);text-transform:uppercase}
+.nav-links{display:flex;gap:2.4rem;list-style:none}
+.nav-links a{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mist);text-decoration:none;position:relative;padding:.3rem 0;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+  background:var(--accent);transform:skewX(-30deg);transition:width .3s var(--ease-out);
+}
+.nav-links a:hover{color:var(--paper)}
+.nav-links a:hover::after{width:100%}
+.nav .btn{padding:.75rem 1.25rem}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* ============================================================
+   hero
+   ============================================================ */
+.hero{
+  min-height:100svh;position:relative;display:flex;align-items:center;
+  padding:9rem 0 11rem;overflow:hidden;
+  background:
+    radial-gradient(1100px 600px at 78% 18%,rgba(255,77,0,.13),transparent 60%),
+    radial-gradient(700px 500px at 12% 85%,rgba(255,77,0,.05),transparent 60%),
+    var(--ink);
+}
+/* blueprint grid */
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:
+    linear-gradient(var(--line-d) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line-d) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(900px 700px at 70% 30%,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(900px 700px at 70% 30%,#000 30%,transparent 75%);
+}
+/* diagonal accent slab */
+.hero-slab{
+  position:absolute;top:-12%;right:-16%;width:46%;height:130%;
+  background:linear-gradient(180deg,var(--accent),#c23a00);
+  transform:skewX(-12deg);
+  opacity:.92;z-index:0;overflow:hidden;
+}
+/* media fills the slab; counter-skewed so footage isn't sheared */
+.hero-slab .slab-media{
+  position:absolute;top:50%;left:50%;
+  width:178%;height:132%;
+  transform:translate(-50%,-50%) skewX(12deg);
+  object-fit:cover;object-position:48% 42%;z-index:1;
+  filter:grayscale(.12) contrast(1.04) brightness(.9);
+}
+/* orange duotone tint over the footage — keeps the brand color block reading */
+.hero-slab .slab-tint{
+  content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(180deg,rgba(255,77,0,.34),rgba(194,58,0,.5));
+  mix-blend-mode:multiply;
+}
+.hero-slab::before{
+  content:"";position:absolute;inset:0;z-index:3;
+  background-image:repeating-linear-gradient(135deg,transparent 0 26px,rgba(11,11,12,.16) 26px 28px);
+}
+.hero-slab::after{
+  content:"";position:absolute;inset:0;left:-26px;width:8px;background:var(--paper);opacity:.9;z-index:4;
+}
+@media(max-width:1100px){.hero-slab{right:-42%;opacity:.55}}
+
+.hero-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:3rem;align-items:center;
+}
+@media(max-width:1100px){.hero-grid{grid-template-columns:1fr}}
+
+.hero h1{
+  font-size:clamp(3.4rem,8.4vw,7.6rem);
+  margin:0 0 1.8rem;
+}
+.hero h1 .row{display:block}
+.hero h1 .row--shift{transform:translateX(clamp(1rem,4vw,4rem))}
+.hero-sub{
+  max-width:44ch;color:var(--mist);font-size:1.1rem;line-height:1.65;
+  margin-bottom:2.4rem;
+}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* staggered load-in */
+.load{opacity:0;transform:translateY(28px);animation:loadIn 1s var(--ease-out) forwards}
+.load.d1{animation-delay:.08s}.load.d2{animation-delay:.2s}.load.d3{animation-delay:.34s}
+.load.d4{animation-delay:.48s}.load.d5{animation-delay:.62s}.load.d6{animation-delay:.78s}
+@keyframes loadIn{to{opacity:1;transform:translateY(0)}}
+
+/* floating metric cards */
+.hero-cards{position:relative;height:520px;z-index:2}
+@media(max-width:1100px){
+  .hero-cards{height:auto;display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+  .hero-cards .mcard{position:static !important;transform:none !important;animation:none !important}
+}
+.mcard{
+  position:absolute;
+  background:rgba(18,18,20,.78);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line-d);
+  border-top:3px solid var(--accent);
+  padding:1.15rem 1.3rem 1.05rem;
+  min-width:185px;
+  box-shadow:14px 14px 0 rgba(0,0,0,.45);
+  will-change:transform;
+}
+.mcard .lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mist-2);display:block;margin-bottom:.45rem}
+.mcard .val{
+  font-variation-settings:'wdth' 112;font-weight:800;font-size:2.1rem;line-height:1;
+  display:flex;align-items:baseline;gap:.35rem;
+}
+.mcard .unit{font-family:var(--mono);font-size:.68rem;font-weight:500;color:var(--mist-2);letter-spacing:.1em}
+.mcard .delta{font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.08em;color:var(--accent);display:block;margin-top:.5rem}
+.mcard .delta.pos::before{content:"▲ "}
+.mcard .spark{display:block;margin-top:.6rem}
+.mcard .spark polyline{fill:none;stroke:var(--accent);stroke-width:2}
+.mcard .spark .fill{fill:rgba(255,77,0,.12);stroke:none}
+
+.mcard--1{top:30px;right:46%;animation:float1 7s ease-in-out infinite}
+.mcard--2{top:160px;right:4%;animation:float2 8.5s ease-in-out infinite;border-top-color:var(--paper)}
+.mcard--2 .delta{color:var(--paper)}
+.mcard--3{top:340px;right:30%;animation:float3 9.5s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-16px) rotate(-1.6deg)}}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(1.4deg)}50%{transform:translateY(-22px) rotate(1.4deg)}}
+@keyframes float3{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-12px) rotate(-.8deg)}}
+
+/* scroll cue */
+.scroll-cue{
+  position:absolute;left:4vw;bottom:8.5rem;z-index:3;
+  display:flex;align-items:center;gap:.8rem;color:var(--mist-2);
+}
+.scroll-cue .line{width:1px;height:54px;background:var(--line-d);position:relative;overflow:hidden}
+.scroll-cue .line::after{
+  content:"";position:absolute;top:-50%;left:0;width:100%;height:50%;
+  background:var(--accent);animation:cueDrop 2.2s var(--ease-out) infinite;
+}
+@keyframes cueDrop{to{top:110%}}
+.scroll-cue .mono{writing-mode:vertical-rl;font-size:.58rem}
+@media(max-width:1100px){.scroll-cue{display:none}}
+
+/* ============================================================
+   marquee
+   ============================================================ */
+.marquee{
+  position:relative;z-index:5;
+  background:var(--accent);color:var(--ink);
+  transform:rotate(calc(var(--angle) * -1));
+  width:110vw;margin-left:-5vw;
+  margin-top:-5rem;
+  padding:1rem 0;
+  overflow:hidden;
+  box-shadow:0 14px 0 rgba(11,11,12,.92);
+}
+.marquee-track{
+  display:flex;gap:3.5rem;width:max-content;
+  animation:marquee 26s linear infinite;
+}
+.marquee span{
+  font-variation-settings:'wdth' 120;font-weight:850;text-transform:uppercase;
+  font-size:1.15rem;letter-spacing:.06em;white-space:nowrap;
+  display:flex;align-items:center;gap:3.5rem;
+}
+.marquee span::after{content:"◆";font-size:.7rem}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ============================================================
+   promise (manifesto)
+   ============================================================ */
+.promise{padding-top:13rem}
+.promise-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:4rem;align-items:start}
+@media(max-width:900px){.promise-grid{grid-template-columns:1fr;gap:2.5rem}}
+.promise-statement{
+  font-size:clamp(1.8rem,3.6vw,2.9rem);
+  font-weight:700;font-variation-settings:'wdth' 105;
+  line-height:1.18;letter-spacing:-.01em;
+}
+.promise-statement em{font-style:normal;color:var(--accent)}
+.promise-side{display:flex;flex-direction:column;gap:2rem}
+.promise-side p{color:rgba(11,11,12,.68);max-width:52ch}
+.promise-pillars{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-l);border:1px solid var(--line-l)}
+@media(max-width:560px){.promise-pillars{grid-template-columns:1fr}}
+.pillar{background:var(--paper);padding:1.4rem 1.5rem}
+.pillar .mono{color:var(--accent);display:block;margin-bottom:.55rem;font-size:.62rem}
+.pillar h4{font-variation-settings:'wdth' 112;font-weight:800;text-transform:uppercase;font-size:1.02rem;margin-bottom:.35rem}
+.pillar p{font-size:.85rem;color:rgba(11,11,12,.6)}
+
+/* ============================================================
+   programs
+   ============================================================ */
+.programs .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:4rem;flex-wrap:wrap}
+.program-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;align-items:start;
+}
+@media(max-width:1100px){.program-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.program-grid{grid-template-columns:1fr}}
+.pcard{
+  background:var(--paper);
+  border:1.5px solid var(--ink);
+  padding:1.8rem 1.6rem 1.6rem;
+  position:relative;
+  display:flex;flex-direction:column;gap:1rem;min-height:380px;
+  transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);
+}
+.pcard:hover{transform:translate(-6px,-6px);box-shadow:var(--shadow-hard)}
+.pcard:nth-child(2){transform:translateY(2.4rem)}
+.pcard:nth-child(2):hover{transform:translate(-6px,calc(2.4rem - 6px))}
+.pcard:nth-child(4){transform:translateY(2.4rem)}
+.pcard:nth-child(4):hover{transform:translate(-6px,calc(2.4rem - 6px))}
+@media(max-width:1100px){
+  .pcard:nth-child(2),.pcard:nth-child(4){transform:none}
+  .pcard:nth-child(2):hover,.pcard:nth-child(4):hover{transform:translate(-6px,-6px)}
+}
+.pcard .num{
+  font-variation-settings:'wdth' 125;font-weight:900;font-size:3rem;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px var(--ink);
+}
+.pcard:hover .num{color:var(--accent);-webkit-text-stroke:1.5px var(--accent)}
+.pcard h3{font-variation-settings:'wdth' 115;font-weight:850;text-transform:uppercase;font-size:1.6rem;letter-spacing:-.01em}
+.pcard p{font-size:.9rem;color:rgba(11,11,12,.62);flex:1}
+.pcard .meta{
+  display:flex;justify-content:space-between;border-top:1.5px solid var(--ink);padding-top:1rem;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+}
+.pcard .meta b{color:var(--accent);font-weight:600}
+.pcard .tagline{
+  position:absolute;top:1.55rem;right:1.4rem;
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(11,11,12,.4);
+  writing-mode:vertical-rl;
+}
+
+/* ============================================================
+   proof / metrics
+   ============================================================ */
+.proof{
+  background:
+    radial-gradient(900px 500px at 20% 0%,rgba(255,77,0,.1),transparent 60%),
+    var(--ink-2);
+}
+.proof::before{
+  content:"";position:absolute;inset:0;opacity:.4;pointer-events:none;
+  background-image:repeating-linear-gradient(115deg,transparent 0 180px,var(--line-d) 180px 181px);
+}
+.proof-head{max-width:640px;margin-bottom:5rem}
+.stat-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line-d);border:1px solid var(--line-d);
+}
+@media(max-width:1000px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.stat-grid{grid-template-columns:1fr}}
+.stat{
+  background:var(--ink-2);padding:2.6rem 2rem 2.2rem;position:relative;overflow:hidden;
+}
+.stat::after{
+  content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform .8s var(--ease-out);
+}
+.stat.is-in::after{transform:scaleX(1)}
+.stat .big{
+  font-variation-settings:'wdth' 115;font-weight:850;
+  font-size:clamp(3rem,5vw,4.4rem);line-height:1;letter-spacing:-.02em;
+  display:flex;align-items:baseline;gap:.2rem;
+}
+.stat .big .suffix{font-size:.45em;color:var(--accent)}
+.stat .lbl{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist-2);display:block;margin-top:1rem}
+.proof-note{
+  margin-top:2.2rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;
+  color:var(--mist-2);text-transform:uppercase;
+}
+
+/* ============================================================
+   pathway
+   ============================================================ */
+.pathway{overflow:hidden}
+.path-steps{position:relative;margin-top:4.5rem;display:grid;gap:2rem}
+.path-steps::before{
+  content:"";position:absolute;top:0;bottom:0;left:calc(2.1rem - 1px);width:2px;
+  background:repeating-linear-gradient(180deg,var(--ink) 0 10px,transparent 10px 20px);
+  opacity:.25;
+}
+.step{
+  display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:2rem;align-items:start;position:relative;
+}
+.step .dot{
+  width:4.2rem;height:4.2rem;display:grid;place-items:center;
+  background:var(--ink);color:var(--paper);
+  font-variation-settings:'wdth' 120;font-weight:900;font-size:1.2rem;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+}
+.step:nth-child(odd) .dot{background:var(--accent);color:var(--ink)}
+.step-body{
+  background:#fff;border:1.5px solid var(--ink);padding:1.7rem 2rem;
+  box-shadow:var(--shadow-hard-sm);
+  transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out);
+}
+.step-body:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 rgba(11,11,12,1)}
+.step:nth-child(2) .step-body{margin-left:6%}
+.step:nth-child(3) .step-body{margin-left:12%}
+.step:nth-child(4) .step-body{margin-left:18%}
+@media(max-width:760px){.step .step-body{margin-left:0 !important}}
+.step h3{font-variation-settings:'wdth' 112;font-weight:850;text-transform:uppercase;font-size:1.3rem;margin-bottom:.4rem;display:flex;gap:.9rem;align-items:baseline}
+.step h3 .ph{font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:.2em;color:var(--accent)}
+.step p{font-size:.92rem;color:rgba(11,11,12,.65);max-width:58ch}
+
+/* ============================================================
+   app / product
+   ============================================================ */
+.app{
+  background:var(--ink);
+}
+.app-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5rem;align-items:center}
+@media(max-width:980px){.app-grid{grid-template-columns:1fr;gap:3.5rem}}
+.feature-list{display:flex;flex-direction:column;margin-top:2.6rem;border-top:1px solid var(--line-d)}
+.feature{
+  display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:start;
+  padding:1.5rem 0;border-bottom:1px solid var(--line-d);
+  transition:padding-left .3s var(--ease-out);
+}
+.feature:hover{padding-left:.8rem}
+.feature .fnum{font-family:var(--mono);font-size:.66rem;font-weight:600;color:var(--accent);letter-spacing:.14em;padding-top:.3rem}
+.feature h4{font-variation-settings:'wdth' 110;font-weight:800;text-transform:uppercase;font-size:1.05rem;margin-bottom:.3rem}
+.feature p{font-size:.88rem;color:var(--mist-2);max-width:46ch}
+
+/* CSS phone */
+.phone-stage{position:relative;display:flex;justify-content:center;padding:2rem 0}
+.phone-stage::before{
+  content:"";position:absolute;inset:6% -4% 6% -4%;
+  background:linear-gradient(160deg,rgba(255,77,0,.85),#b33600);
+  transform:skewY(calc(var(--angle) * -1));
+  z-index:0;
+}
+.phone-stage::after{
+  content:"STRENGTH · CONDITIONING · MOBILITY · RECOVERY ·";
+  position:absolute;z-index:1;left:-2%;bottom:10%;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.3em;color:rgba(11,11,12,.55);
+  transform:skewY(calc(var(--angle) * -1));
+}
+.phone{
+  position:relative;z-index:2;width:300px;
+  background:var(--ink-3);
+  border:1.5px solid rgba(242,240,234,.2);
+  border-radius:34px;padding:14px;
+  box-shadow:24px 24px 0 rgba(11,11,12,.55);
+  animation:phoneFloat 8s ease-in-out infinite;
+}
+@keyframes phoneFloat{0%,100%{transform:translateY(0) rotate(1.6deg)}50%{transform:translateY(-14px) rotate(1.6deg)}}
+.phone-screen{
+  background:var(--ink);border-radius:22px;padding:1.3rem 1.15rem 1.5rem;
+  border:1px solid var(--line-d);overflow:hidden;position:relative;
+}
+.phone-screen::before{
+  content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:74px;height:18px;background:var(--ink-3);border-radius:10px;
+}
+.ps-head{display:flex;justify-content:space-between;align-items:center;margin:2rem 0 1.2rem}
+.ps-head .mono{font-size:.52rem;color:var(--mist-2)}
+.ps-head .live{display:flex;align-items:center;gap:.4rem;color:var(--accent);font-size:.52rem}
+.ps-head .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.ring-wrap{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.3rem}
+.ring{
+  width:96px;height:96px;border-radius:50%;flex:none;
+  background:conic-gradient(var(--accent) 0deg,var(--accent) calc(var(--p,87) * 3.6deg),rgba(242,240,234,.1) 0deg);
+  display:grid;place-items:center;
+}
+.ring::before{content:"";position:absolute;width:74px;height:74px;border-radius:50%;background:var(--ink)}
+.ring b{
+  position:relative;font-variation-settings:'wdth' 112;font-weight:850;font-size:1.5rem;
+}
+.ring-meta .mono{display:block;font-size:.52rem;color:var(--mist-2);margin-bottom:.3rem}
+.ring-meta .state{font-variation-settings:'wdth' 110;font-weight:800;text-transform:uppercase;font-size:.95rem;color:var(--accent)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:64px;margin-bottom:1.2rem}
+.bars i{
+  flex:1;background:rgba(242,240,234,.14);border-radius:2px 2px 0 0;
+  height:calc(var(--h) * 1%);
+  transition:height 1s var(--ease-out);
+}
+.bars i.hot{background:var(--accent)}
+.ps-rows{display:flex;flex-direction:column;gap:.55rem}
+.ps-row{
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(242,240,234,.05);border:1px solid var(--line-d);
+  padding:.6rem .75rem;border-radius:8px;
+}
+.ps-row .mono{font-size:.52rem;color:var(--mist-2)}
+.ps-row b{font-variation-settings:'wdth' 110;font-weight:800;font-size:.85rem}
+.ps-row b small{font-family:var(--mono);font-size:.52rem;font-weight:500;color:var(--accent)}
+
+/* ============================================================
+   testimonials
+   ============================================================ */
+.voices .section-head{margin-bottom:4.5rem}
+.voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;align-items:start}
+@media(max-width:1000px){.voice-grid{grid-template-columns:1fr;max-width:620px}}
+.vcard{
+  background:#fff;border:1.5px solid var(--ink);padding:2.2rem 2rem 1.8rem;position:relative;
+  box-shadow:var(--shadow-hard-sm);
+  transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out);
+}
+.vcard:hover{transform:translate(-4px,-4px);box-shadow:var(--shadow-hard)}
+.vcard:nth-child(2){transform:translateY(-2.2rem)}
+.vcard:nth-child(2):hover{transform:translate(-4px,calc(-2.2rem - 4px))}
+@media(max-width:1000px){
+  .vcard:nth-child(2){transform:none}
+  .vcard:nth-child(2):hover{transform:translate(-4px,-4px)}
+}
+.vcard .qmark{
+  position:absolute;top:-1.6rem;left:1.4rem;
+  font-variation-settings:'wdth' 125;font-weight:900;font-size:4.5rem;line-height:1;
+  color:var(--accent);
+}
+.vcard blockquote{font-size:1rem;line-height:1.6;color:rgba(11,11,12,.8);margin:1rem 0 1.6rem;font-weight:500}
+.vcard .who{display:flex;justify-content:space-between;align-items:flex-end;border-top:1.5px solid var(--ink);padding-top:1.1rem}
+.vcard .who .nm{font-variation-settings:'wdth' 112;font-weight:850;text-transform:uppercase;font-size:.92rem}
+.vcard .who .sport{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(11,11,12,.45);display:block;margin-top:.25rem}
+.vcard .chip{
+  font-family:var(--mono);font-size:.58rem;font-weight:600;letter-spacing:.1em;
+  background:var(--ink);color:var(--accent);padding:.45rem .6rem;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);
+  white-space:nowrap;
+}
+
+/* ============================================================
+   final CTA
+   ============================================================ */
+.cta{
+  background:
+    radial-gradient(1000px 500px at 50% 110%,rgba(255,77,0,.22),transparent 65%),
+    var(--ink);
+  text-align:center;padding:12rem 0 11rem;overflow:hidden;
+}
+.cta::before{
+  content:"";position:absolute;top:0;left:-10%;width:120%;height:10px;
+  background:var(--accent);transform:rotate(calc(var(--angle) * -1));
+}
+.cta .ghost-row{
+  position:absolute;top:18%;left:50%;transform:translateX(-50%);
+  font-variation-settings:'wdth' 125;font-weight:900;text-transform:uppercase;
+  font-size:clamp(8rem,20vw,17rem);line-height:1;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px rgba(242,240,234,.06);
+  pointer-events:none;user-select:none;
+}
+.cta h2{
+  font-size:clamp(2.8rem,7vw,6rem);
+  margin-bottom:1.6rem;position:relative;
+}
+.cta p{color:var(--mist);max-width:46ch;margin:0 auto 2.8rem;position:relative}
+.cta .hero-ctas{justify-content:center}
+.cta .mono.note{display:block;margin-top:2.2rem;color:var(--mist-2);font-size:.6rem}
+
+/* ============================================================
+   footer
+   ============================================================ */
+footer{
+  border-top:1px solid var(--line-d);padding:3.2rem 0;
+  background:var(--ink);
+}
+.foot-grid{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.foot-links{display:flex;gap:2rem;list-style:none}
+.foot-links a{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mist-2);text-decoration:none}
+.foot-links a:hover{color:var(--accent)}
+.foot-fine{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;color:var(--mist-2);text-transform:uppercase}
+
+/* ============================================================
+   scroll reveal
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.reveal.is-in{opacity:1;transform:translateY(0)}
+.reveal[data-delay="1"]{transition-delay:.1s}
+.reveal[data-delay="2"]{transition-delay:.22s}
+.reveal[data-delay="3"]{transition-delay:.34s}
+.reveal[data-delay="4"]{transition-delay:.46s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .load,.reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark">VERMILION<i>▴</i></span>
+      <span class="logo-tag">Athletics</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#proof">Proof</a></li>
+      <li><a href="#app">App</a></li>
+    </ul>
+    <a class="btn btn--solid" href="#start">Book Intro Session</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-slab" aria-hidden="true">
+    <img class="slab-media" src="assets/hero.png" alt="">
+    <div class="slab-tint"></div>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker load d1"><span class="mono">Personal Training Studio — Lafayette, LA</span></div>
+      <h1 class="display">
+        <span class="row load d2">Stronger</span>
+        <span class="row row--shift load d3">by <span class="outline">design.</span></span>
+      </h1>
+      <p class="hero-sub load d4">Real coaching, a plan built around you, and someone in your corner every session. First time in a gym or chasing a PR — we don't sell memberships, we build results.</p>
+      <div class="hero-ctas load d5">
+        <a class="btn btn--solid" href="#start">Book Your Intro Session <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="#method">See How We Train</a>
+      </div>
+    </div>
+
+    <div class="hero-cards load d6" id="heroCards">
+      <div class="mcard mcard--1" data-depth="14">
+        <span class="lbl">Total Weight Lifted</span>
+        <span class="val" data-count="14200" data-suffix="">0<span class="unit">lb</span></span>
+        <span class="delta pos">+12% this month</span>
+        <svg class="spark" width="150" height="34" viewBox="0 0 150 34" aria-hidden="true">
+          <polygon class="fill" points="0,30 18,26 36,27 54,20 72,22 90,14 108,16 126,8 150,4 150,34 0,34"/>
+          <polyline points="0,30 18,26 36,27 54,20 72,22 90,14 108,16 126,8 150,4"/>
+        </svg>
+      </div>
+      <div class="mcard mcard--2" data-depth="26">
+        <span class="lbl">12-Week Change</span>
+        <span class="val">−18<span class="unit">lb</span></span>
+        <span class="delta pos">Goal weight in sight</span>
+      </div>
+      <div class="mcard mcard--3" data-depth="20">
+        <span class="lbl">Readiness Score</span>
+        <span class="val" data-count="94" data-suffix="">0<span class="unit">/100</span></span>
+        <span class="delta">Ready to train</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <div class="line"></div>
+    <span class="mono">Scroll — 00</span>
+  </div>
+</header>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Coached every rep</span><span>Built around you</span><span>Results are earned</span><span>No guesswork</span>
+    <span>Coached every rep</span><span>Built around you</span><span>Results are earned</span><span>No guesswork</span>
+  </div>
+</div>
+
+<!-- ================= PROMISE ================= -->
+<section class="section section--light promise" id="method">
+  <div class="wrap">
+    <div class="ghost" aria-hidden="true">01</div>
+    <div class="promise-grid">
+      <div class="reveal">
+        <div class="kicker"><span class="mono">The Promise</span></div>
+        <p class="promise-statement">Most training fails because it's <em>generic.</em> Ours can't be — every session is coached, tracked, and built on the one before it.</p>
+      </div>
+      <div class="promise-side reveal" data-delay="1">
+        <p>Vermilion Athletics is a simple loop done well: assess, plan, coach, track, adjust. Your program is reviewed every week against what your body actually did — strength, conditioning, recovery, how you moved. Nothing generic survives contact with a real coach.</p>
+        <div class="promise-pillars">
+          <div class="pillar">
+            <span class="mono">Pillar / A</span>
+            <h4>A Plan That Fits</h4>
+            <p>Built around your goals, your schedule, and where you're starting from.</p>
+          </div>
+          <div class="pillar">
+            <span class="mono">Pillar / B</span>
+            <h4>Recovery First</h4>
+            <p>We train hard on the right days and back off on the wrong ones. Smart beats sore.</p>
+          </div>
+          <div class="pillar">
+            <span class="mono">Pillar / C</span>
+            <h4>Coached, Not Babysat</h4>
+            <p>A real coach on the floor every session — correcting form, pushing pace, keeping you honest.</p>
+          </div>
+          <div class="pillar">
+            <span class="mono">Pillar / D</span>
+            <h4>Proof, Not Vibes</h4>
+            <p>We re-test on a schedule. Progress is something you can see on paper, not just feel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMS ================= -->
+<section class="section section--light programs" id="programs" style="padding-top:4rem">
+  <div class="wrap">
+    <div class="ghost" aria-hidden="true" style="top:-2rem">02</div>
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker"><span class="mono">Ways to Train</span></div>
+        <h2 class="display section-h">Find your<br><span class="outline-ink">starting line.</span></h2>
+      </div>
+      <p class="section-sub">Four ways to train with us. Every one starts with an assessment and a real plan — no cookie-cutter workouts, no guessing.</p>
+    </div>
+    <div class="program-grid">
+      <article class="pcard reveal" data-delay="1">
+        <span class="tagline">Foundations</span>
+        <span class="num">01</span>
+        <h3>Begin</h3>
+        <p>New to training or coming back after years away. Learn the lifts, build confidence, and lay down a base that everything else gets built on — no judgment, just coaching.</p>
+        <div class="meta"><span>8 Weeks</span><b>2–3x / Wk</b></div>
+      </article>
+      <article class="pcard reveal" data-delay="2">
+        <span class="tagline">Strength &amp; Physique</span>
+        <span class="num">02</span>
+        <h3>Forge</h3>
+        <p>Get strong, lean, and capable. Progressive strength work paired with conditioning to change how you look, move, and feel — the bread and butter of the studio.</p>
+        <div class="meta"><span>12 Weeks</span><b>3–4x / Wk</b></div>
+      </article>
+      <article class="pcard reveal" data-delay="3">
+        <span class="tagline">1-on-1 Coaching</span>
+        <span class="num">03</span>
+        <h3>Private</h3>
+        <p>You and a coach, full attention, every session. The fastest path to results when you want a plan dialed exactly to your goals, body, and schedule.</p>
+        <div class="meta"><span>Ongoing</span><b>By Appt.</b></div>
+      </article>
+      <article class="pcard reveal" data-delay="4">
+        <span class="tagline">Athlete &amp; Comeback</span>
+        <span class="num">04</span>
+        <h3>Rebuild</h3>
+        <p>Sport performance and return-from-injury work. Speed, power, and movement quality — brought back better calibrated, not just "cleared" to play.</p>
+        <div class="meta"><span>6 Weeks</span><b>3x / Wk</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROOF ================= -->
+<section class="section cut-both proof" id="proof" style="padding:13rem 0">
+  <div class="wrap">
+    <div class="ghost" aria-hidden="true">03</div>
+    <div class="proof-head reveal">
+      <div class="kicker"><span class="mono">Measured Proof</span></div>
+      <h2 class="display section-h">Numbers don't<br>negotiate<span class="accent">.</span></h2>
+      <p class="section-sub">Real results from real members at the studio. We assess at the start, re-test along the way, and keep the receipts.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat reveal" data-delay="1">
+        <span class="big"><span data-count="1200">0</span><span class="suffix">+</span></span>
+        <span class="lbl">Members Coached</span>
+      </div>
+      <div class="stat reveal" data-delay="2">
+        <span class="big"><span data-count="31">0</span><span class="suffix">%</span></span>
+        <span class="lbl">Avg Strength Gain / 12 Wks</span>
+      </div>
+      <div class="stat reveal" data-delay="3">
+        <span class="big"><span data-count="92">0</span><span class="suffix">%</span></span>
+        <span class="lbl">Members Who Stick With It</span>
+      </div>
+      <div class="stat reveal" data-delay="4">
+        <span class="big"><span data-count="49" data-decimal="1">0</span><span class="suffix">★</span></span>
+        <span class="lbl">Avg Coach Rating</span>
+      </div>
+    </div>
+    <p class="proof-note reveal">Based on member assessments and re-tests, 2018–2026 · Lafayette, Louisiana.</p>
+  </div>
+</section>
+
+<!-- ================= PATHWAY ================= -->
+<section class="section section--light pathway pull-up" style="padding-top:13rem">
+  <div class="wrap">
+    <div class="ghost" aria-hidden="true">04</div>
+    <div class="reveal">
+      <div class="kicker"><span class="mono">How It Works</span></div>
+      <h2 class="display section-h">From day one<br>to <span class="outline-ink">strong.</span></h2>
+      <p class="section-sub">Every member moves through the same four steps. The cycle repeats — and your starting line keeps moving up.</p>
+    </div>
+    <div class="path-steps">
+      <div class="step reveal" data-delay="1">
+        <div class="dot">01</div>
+        <div class="step-body">
+          <h3><span class="ph">Step / Assess</span>Start With a Conversation</h3>
+          <p>A relaxed sit-down and movement assessment: your goals, your history, how you move today. You leave knowing exactly where you stand and where we're headed.</p>
+        </div>
+      </div>
+      <div class="step reveal" data-delay="2">
+        <div class="dot">02</div>
+        <div class="step-body">
+          <h3><span class="ph">Step / Plan</span>Build Your Program</h3>
+          <p>Your coach turns the assessment into a plan that fits your goals and your week — the right lifts, the right intensity, the right amount you'll actually keep up with.</p>
+        </div>
+      </div>
+      <div class="step reveal" data-delay="3">
+        <div class="dot">03</div>
+        <div class="step-body">
+          <h3><span class="ph">Step / Train</span>Show Up &amp; Get Coached</h3>
+          <p>Train with a coach on the floor every session. We adjust week to week based on how you're recovering and progressing — never under-trained, never buried.</p>
+        </div>
+      </div>
+      <div class="step reveal" data-delay="4">
+        <div class="dot">04</div>
+        <div class="step-body">
+          <h3><span class="ph">Step / Prove</span>Re-test &amp; Keep Going</h3>
+          <p>We re-test the same way we started. Side-by-side proof of what changed. Then we reset the plan from a higher floor and run it back. That's the whole point: visible progress.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<section class="section cut-top app" id="app" style="padding-top:13rem">
+  <div class="wrap app-grid">
+    <div class="reveal">
+      <div class="kicker"><span class="mono">The Member App</span></div>
+      <h2 class="display section-h">Your plan,<br>in your <span class="accent">pocket.</span></h2>
+      <p class="section-sub">Your whole program lives in the app — today's session, your numbers, and a direct line to your coach between visits.</p>
+      <div class="feature-list">
+        <div class="feature">
+          <span class="fnum">F/01</span>
+          <div>
+            <h4>Today's Session, Ready to Go</h4>
+            <p>Walk in and your workout is loaded — exercises, weights, and targets, no guessing what's next.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="fnum">F/02</span>
+          <div>
+            <h4>Track Every Lift</h4>
+            <p>Log your sets in a tap and watch your numbers climb over the weeks. Progress you can actually see.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="fnum">F/03</span>
+          <div>
+            <h4>A Plan That Keeps Up</h4>
+            <p>Travel, a busy week, an off day — your coach adjusts the plan so you never fall off track.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="fnum">F/04</span>
+          <div>
+            <h4>Message Your Coach</h4>
+            <p>Questions on form or nutrition between sessions? Send a note or a video and get a real answer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-stage reveal" data-delay="2">
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="ps-head">
+            <span class="mono">Vermilion / Today</span>
+            <span class="live mono">Live</span>
+          </div>
+          <div class="ring-wrap">
+            <div class="ring" style="--p:87"><b>87</b></div>
+            <div class="ring-meta">
+              <span class="mono">Readiness</span>
+              <span class="state">Strength Day</span>
+              <span class="mono" style="margin-top:.35rem">Recovered · 7.4h sleep</span>
+            </div>
+          </div>
+          <div class="bars" id="bars">
+            <i style="--h:38"></i><i style="--h:52"></i><i style="--h:44"></i><i style="--h:66"></i>
+            <i style="--h:58"></i><i style="--h:74" class="hot"></i><i style="--h:62"></i><i style="--h:81" class="hot"></i>
+            <i style="--h:70"></i><i style="--h:90" class="hot"></i>
+          </div>
+          <div class="ps-rows">
+            <div class="ps-row"><span class="mono">Back Squat</span><b>185 lb <small>3×5 · PR</small></b></div>
+            <div class="ps-row"><span class="mono">Squat Goal</span><b>+20 lb <small>on track</small></b></div>
+            <div class="ps-row"><span class="mono">This Week</span><b>3 of 4 <small>sessions</small></b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section section--light cut-top voices" style="padding:13rem 0 10rem">
+  <div class="wrap">
+    <div class="ghost" aria-hidden="true">05</div>
+    <div class="section-head reveal" style="margin-bottom:5.5rem">
+      <div class="kicker"><span class="mono">Member Voices</span></div>
+      <h2 class="display section-h">You bring the work.<br>We bring the <span class="outline-ink">plan.</span></h2>
+    </div>
+    <div class="voice-grid">
+      <article class="vcard reveal" data-delay="1">
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote>I hadn't lifted since college and honestly felt out of place walking in. Twelve weeks later I'm squatting more than I ever did at 22, and the coaches made it feel like the most normal thing in the world.</blockquote>
+        <div class="who">
+          <div><span class="nm">Beau Landry</span><span class="sport">Welder · Age 43</span></div>
+          <span class="chip">+95 LB SQUAT</span>
+        </div>
+      </article>
+      <article class="vcard reveal" data-delay="2">
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote>I'd tried every app and class in town. What finally worked was having an actual coach adjust my plan around a crazy work schedule. I got faster while training less than I used to.</blockquote>
+        <div class="who">
+          <div><span class="nm">Elise Fontenot</span><span class="sport">Recreational Runner</span></div>
+          <span class="chip">−9 MIN PR</span>
+        </div>
+      </article>
+      <article class="vcard reveal" data-delay="3">
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote>Coming back from a knee surgery, they gave me a real plan instead of just telling me to take it easy. I knew exactly where I stood every week and came back stronger than before the injury.</blockquote>
+        <div class="who">
+          <div><span class="nm">Jordan Beaux</span><span class="sport">Weekend Athlete</span></div>
+          <span class="chip">FULL COMEBACK</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="section cta" id="start">
+  <div class="ghost-row" aria-hidden="true">VERMILION</div>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker" style="justify-content:center;display:inline-flex"><span class="mono">Start Training</span></div>
+      <h2 class="display">The next version of you<br>is one <span class="accent">session</span> away.</h2>
+      <p>Book a free intro session. We'll talk through your goals, walk the floor, and map out exactly how we'd get you there — no pressure, no contracts to sign on the spot.</p>
+      <div class="hero-ctas">
+        <a class="btn btn--solid" href="#">Book Your Free Intro <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="#programs">See the Programs</a>
+      </div>
+      <span class="mono note">Now welcoming new members · Lafayette, Louisiana</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap foot-grid">
+    <a class="logo" href="#top">
+      <span class="logo-mark">VERMILION<i>▴</i></span>
+      <span class="logo-tag">Athletics</span>
+    </a>
+    <ul class="foot-links">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#proof">Proof</a></li>
+      <li><a href="#app">App</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <span class="foot-fine">© 2026 Vermilion Athletics · Lafayette, LA</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nav scroll state */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* scroll reveals */
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+        e.target.querySelectorAll('[data-count]').forEach(runCounter);
+      }
+    }
+  }, {threshold:.18, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal, .stat').forEach(el => io.observe(el));
+
+  /* counters */
+  function runCounter(el){
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    const target = parseInt(el.dataset.count, 10);
+    const decimal = parseInt(el.dataset.decimal || '0', 10);
+    const unit = el.querySelector('.unit');
+    const dur = reduced ? 0 : 1400;
+    const start = performance.now();
+    const fmt = v => {
+      let n = decimal ? (v / Math.pow(10, decimal)).toFixed(decimal) : Math.round(v).toLocaleString('en-US');
+      return n;
+    };
+    function frame(now){
+      const t = dur ? Math.min((now - start) / dur, 1) : 1;
+      const eased = 1 - Math.pow(1 - t, 4);
+      el.firstChild.textContent = fmt(target * eased);
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  /* hero counters fire on load */
+  document.querySelectorAll('.mcard [data-count]').forEach(el => {
+    setTimeout(() => runCounter(el), 900);
+  });
+
+  /* hero card pointer parallax */
+  const stage = document.getElementById('heroCards');
+  if (stage && !reduced && matchMedia('(pointer:fine)').matches) {
+    const cards = stage.querySelectorAll('.mcard');
+    document.querySelector('.hero').addEventListener('pointermove', e => {
+      const x = (e.clientX / innerWidth - .5);
+      const y = (e.clientY / innerHeight - .5);
+      cards.forEach(c => {
+        const d = parseFloat(c.dataset.depth || 12);
+        c.style.translate = `${(-x * d).toFixed(1)}px ${(-y * d).toFixed(1)}px`;
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
