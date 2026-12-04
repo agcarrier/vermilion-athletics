@@ -1,0 +1,12 @@
+// Cloudflare Workers static hosting (moved off Vercel 2026-12-04).
+// Deploy: npx wrangler deploy. git push does NOT deploy.
+// drop-trailing-slash + extensionless URLs replace vercel.json's cleanUrls.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "vermilion-athletics",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "html_handling": "drop-trailing-slash" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "vermilion.carrierpigeonai.dev", "custom_domain": true }]
+}

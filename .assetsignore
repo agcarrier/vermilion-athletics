@@ -1,0 +1,12 @@
+# Repo files that must not be served publicly.
+.git
+.gitignore
+.assetsignore
+.DS_Store
+.vercel
+.wrangler
+.claude
+wrangler.jsonc
+vercel.json
+node_modules
+* 2.*
